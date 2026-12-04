@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>ecommerce_sales_report</title>
+<style>
+ body { font-family: "Segoe UI", Arial, sans-serif; max-width: 860px; margin: 40px auto;
+        padding: 0 24px; color: #1f2937; line-height: 1.6; }
+ h1 { border-bottom: 3px solid #2563eb; padding-bottom: 8px; }
+ h2 { color: #1e3a8a; margin-top: 32px; }
+ table { border-collapse: collapse; width: 100%; margin: 16px 0; }
+ th, td { border: 1px solid #d1d5db; padding: 8px 12px; text-align: left; }
+ th { background: #eff6ff; }
+ figure { margin: 20px 0; text-align: center; }
+ figure svg { max-width: 100%; height: auto; border: 1px solid #e5e7eb; border-radius: 6px; }
+ .footer { margin-top: 40px; font-size: 12px; color: #6b7280; }
+ @media print { body { margin: 0; } figure, table { break-inside: avoid; } }
+</style></head><body>
+<h1>Executive Sales Report: E-Commerce Performance Analysis</h1>
+<h2>1. Executive Summary</h2>
+<p>This report provides a comprehensive analysis of financial performance, geographic distribution, category trends, and operational health for the e-commerce platform in 2026, based on a cleaned dataset of 1,000 orders and 200 unique customers generating ₹1,839,999.85 in gross revenue.</p>
+<h2>2. Data Overview and Quality</h2>
+<p>The underlying database <code>ecommerce.db</code> underwent rigorous cleaning to ensure analytical integrity across three primary tables (<code>customers</code>, <code>orders</code>, and <code>products</code>):</p>
+<ul><li><strong><code>customers</code> / <code>customers_clean</code>:</strong> Out of 200 total rows, 4 missing values were identified in <code>email</code>. Text inconsistencies in <code>city</code> (12 instances caused by mixed casing such as <code>bengaluru</code>, <code>jaipur</code>, <code>lucknow</code>, and <code>mumbai</code>) were standardized to proper case (e.g., <code>Bengaluru</code>), leaving only the 4 missing email values unaddressed.</li><li><strong><code>orders</code> / <code>orders_clean</code>:</strong> Initial inspection of 1,015 rows revealed 15 duplicate order rows which were removed. Four negative numbers in <code>quantity</code> were converted to <code>NULL</code>, and text inconsistencies in payment methods (<code>upi</code> $\rightarrow$ <code>UPI</code>) and order statuses (<code>CANCELLED</code> $\rightarrow$ <code>Cancelled</code>, etc.) were fixed. Eight missing values in <code>amount</code> and four missing values in <code>quantity</code> remain set to <code>NULL</code>.</li><li><strong><code>products</code>:</strong> Contains 23 pristine rows across 5 categories with zero duplicates, nulls, negative numbers, or text inconsistencies.</li></ul>
+<h2>3. Key Metrics</h2>
+<table><thead><tr><th>Metric</th><th>Value</th></tr></thead><tbody><tr><td><strong>Total Orders (Cleaned)</strong></td><td>1,000</td></tr><tr><td><strong>Total Gross Revenue</strong></td><td>₹1,839,999.85</td></tr><tr><td><strong>Average Order Value (AOV)</strong></td><td>₹1,854.84</td></tr><tr><td><strong>Total Unique Customers</strong></td><td>200</td></tr><tr><td><strong>Total Products Available</strong></td><td>23 products across 5 categories</td></tr></tbody></table>
+<h2>4. Detailed Analysis</h2>
+<h3>Revenue by Product Category</h3>
+<figure><svg xmlns="http://www.w3.org/2000/svg" width="760" height="250" viewBox="0 0 760 250" font-family="Segoe UI, Arial, sans-serif">
+<rect width="760" height="250" fill="white"/>
+<text x="20" y="30" font-size="18" font-weight="600" fill="#111">Revenue by Product Category</text>
+<text x="180" y="67.68" font-size="13" text-anchor="end" fill="#333">Electronics</text>
+<rect x="190" y="50" width="480.0" height="26" rx="3" fill="#2563eb"/>
+<text x="676.0" y="67.68" font-size="12" fill="#333">640.3K</text>
+<text x="180" y="103.68" font-size="13" text-anchor="end" fill="#333">Fashion</text>
+<rect x="190" y="86" width="413.6" height="26" rx="3" fill="#16a34a"/>
+<text x="609.6" y="103.68" font-size="12" fill="#333">551.7K</text>
+<text x="180" y="139.68" font-size="13" text-anchor="end" fill="#333">Home &amp; Kitchen</text>
+<rect x="190" y="122" width="307.6" height="26" rx="3" fill="#ea580c"/>
+<text x="503.6" y="139.68" font-size="12" fill="#333">410.3K</text>
+<text x="180" y="175.68" font-size="13" text-anchor="end" fill="#333">Beauty</text>
+<rect x="190" y="158" width="99.7" height="26" rx="3" fill="#9333ea"/>
+<text x="295.7" y="175.68" font-size="12" fill="#333">133.0K</text>
+<text x="180" y="211.68" font-size="13" text-anchor="end" fill="#333">Books</text>
+<rect x="190" y="194" width="78.5" height="26" rx="3" fill="#0891b2"/>
+<text x="274.5" y="211.68" font-size="12" fill="#333">104.7K</text>
+</svg></figure>
+<p>This chart compares total gross revenue across product categories, highlighting Electronics and Fashion as the primary revenue drivers. Electronics leads with ₹640,339.10 across 228 orders, while Fashion follows closely with ₹551,692.70 across 222 orders, together generating roughly 65% of total revenue.</p>
+<h3>Top 10 Products by Revenue</h3>
+<figure><svg xmlns="http://www.w3.org/2000/svg" width="760" height="430" viewBox="0 0 760 430" font-family="Segoe UI, Arial, sans-serif">
+<rect width="760" height="430" fill="white"/>
+<text x="20" y="30" font-size="18" font-weight="600" fill="#111">Top 10 Products by Revenue</text>
+<text x="180" y="67.68" font-size="13" text-anchor="end" fill="#333">Silk Saree</text>
+<rect x="190" y="50" width="480.0" height="26" rx="3" fill="#2563eb"/>
+<text x="676.0" y="67.68" font-size="12" fill="#333">230.3K</text>
+<text x="180" y="103.68" font-size="13" text-anchor="end" fill="#333">Smartwatch</text>
+<rect x="190" y="86" width="408.0" height="26" rx="3" fill="#16a34a"/>
+<text x="604.0" y="103.68" font-size="12" fill="#333">195.8K</text>
+<text x="180" y="139.68" font-size="13" text-anchor="end" fill="#333">Mixer Grinder</text>
+<rect x="190" y="122" width="373.6" height="26" rx="3" fill="#ea580c"/>
+<text x="569.6" y="139.68" font-size="12" fill="#333">179.3K</text>
+<text x="180" y="175.68" font-size="13" text-anchor="end" fill="#333">Bluetooth Speaker</text>
+<rect x="190" y="158" width="367.1" height="26" rx="3" fill="#9333ea"/>
+<text x="563.1" y="175.68" font-size="12" fill="#333">176.2K</text>
+<text x="180" y="211.68" font-size="13" text-anchor="end" fill="#333">Wireless Earbuds</text>
+<rect x="190" y="194" width="333.5" height="26" rx="3" fill="#0891b2"/>
+<text x="529.5" y="211.68" font-size="12" fill="#333">160.0K</text>
+<text x="180" y="247.68" font-size="13" text-anchor="end" fill="#333">Running Shoes</text>
+<rect x="190" y="230" width="281.4" height="26" rx="3" fill="#dc2626"/>
+<text x="477.4" y="247.68" font-size="12" fill="#333">135.1K</text>
+<text x="180" y="283.68" font-size="13" text-anchor="end" fill="#333">Pressure Cooker</text>
+<rect x="190" y="266" width="238.6" height="26" rx="3" fill="#ca8a04"/>
+<text x="434.6" y="283.68" font-size="12" fill="#333">114.5K</text>
+<text x="180" y="319.68" font-size="13" text-anchor="end" fill="#333">Denim Jeans</text>
+<rect x="190" y="302" width="191.3" height="26" rx="3" fill="#4f46e5"/>
+<text x="387.3" y="319.68" font-size="12" fill="#333">91.8K</text>
+<text x="180" y="355.68" font-size="13" text-anchor="end" fill="#333">Perfume</text>
+<rect x="190" y="338" width="172.2" height="26" rx="3" fill="#db2777"/>
+<text x="368.2" y="355.68" font-size="12" fill="#333">82.6K</text>
+<text x="180" y="391.68" font-size="13" text-anchor="end" fill="#333">Power Bank 10000mAh</text>
+<rect x="190" y="374" width="130.9" height="26" rx="3" fill="#65a30d"/>
+<text x="326.9" y="391.68" font-size="12" fill="#333">62.8K</text>
+</svg></figure>
+<p>This chart illustrates the highest-grossing individual products, led by the Silk Saree (₹230,342.40) and Smartwatch (₹195,769.05). Highlighting top individual skus allows inventory teams to safeguard stock levels for high-velocity items like wireless earbuds and mixer grinders.</p>
+<h3>Revenue by City</h3>
+<figure><svg xmlns="http://www.w3.org/2000/svg" width="760" height="358" viewBox="0 0 760 358" font-family="Segoe UI, Arial, sans-serif">
+<rect width="760" height="358" fill="white"/>
+<text x="20" y="30" font-size="18" font-weight="600" fill="#111">Revenue by City</text>
+<text x="180" y="67.68" font-size="13" text-anchor="end" fill="#333">Bengaluru</text>
+<rect x="190" y="50" width="480.0" height="26" rx="3" fill="#2563eb"/>
+<text x="676.0" y="67.68" font-size="12" fill="#333">291.8K</text>
+<text x="180" y="103.68" font-size="13" text-anchor="end" fill="#333">Pune</text>
+<rect x="190" y="86" width="469.5" height="26" rx="3" fill="#16a34a"/>
+<text x="665.5" y="103.68" font-size="12" fill="#333">285.4K</text>
+<text x="180" y="139.68" font-size="13" text-anchor="end" fill="#333">Mumbai</text>
+<rect x="190" y="122" width="411.5" height="26" rx="3" fill="#ea580c"/>
+<text x="607.5" y="139.68" font-size="12" fill="#333">250.2K</text>
+<text x="180" y="175.68" font-size="13" text-anchor="end" fill="#333">Lucknow</text>
+<rect x="190" y="158" width="397.4" height="26" rx="3" fill="#9333ea"/>
+<text x="593.4" y="175.68" font-size="12" fill="#333">241.6K</text>
+<text x="180" y="211.68" font-size="13" text-anchor="end" fill="#333">Jaipur</text>
+<rect x="190" y="194" width="385.0" height="26" rx="3" fill="#0891b2"/>
+<text x="581.0" y="211.68" font-size="12" fill="#333">234.1K</text>
+<text x="180" y="247.68" font-size="13" text-anchor="end" fill="#333">Kolkata</text>
+<rect x="190" y="230" width="351.0" height="26" rx="3" fill="#dc2626"/>
+<text x="547.0" y="247.68" font-size="12" fill="#333">213.4K</text>
+<text x="180" y="283.68" font-size="13" text-anchor="end" fill="#333">Hyderabad</text>
+<rect x="190" y="266" width="287.3" height="26" rx="3" fill="#ca8a04"/>
+<text x="483.3" y="283.68" font-size="12" fill="#333">174.7K</text>
+<text x="180" y="319.68" font-size="13" text-anchor="end" fill="#333">Delhi</text>
+<rect x="190" y="302" width="244.5" height="26" rx="3" fill="#4f46e5"/>
+<text x="440.5" y="319.68" font-size="12" fill="#333">148.7K</text>
+</svg></figure>
+<p>This chart ranks customer cities by total revenue contribution, showing strong performance in Bengaluru (₹291,844.50) and Pune (₹285,435.85) alongside lower revenue in Delhi (₹148,683.00). Geographic concentration indicates robust user adoption in southern and western hubs, pointing to clear regional expansion targets.</p>
+<h3>Monthly Revenue Trend</h3>
+<figure><svg xmlns="http://www.w3.org/2000/svg" width="760" height="360" viewBox="0 0 760 360" font-family="Segoe UI, Arial, sans-serif">
+<rect width="760" height="360" fill="white"/>
+<text x="20" y="30" font-size="18" font-weight="600" fill="#111">Monthly Revenue Trend</text>
+<line x1="70" y1="300.0" x2="730" y2="300.0" stroke="#e5e7eb"/>
+<text x="62" y="304.0" font-size="11" text-anchor="end" fill="#555">0</text>
+<line x1="70" y1="237.5" x2="730" y2="237.5" stroke="#e5e7eb"/>
+<text x="62" y="241.5" font-size="11" text-anchor="end" fill="#555">62.0K</text>
+<line x1="70" y1="175.0" x2="730" y2="175.0" stroke="#e5e7eb"/>
+<text x="62" y="179.0" font-size="11" text-anchor="end" fill="#555">124.0K</text>
+<line x1="70" y1="112.5" x2="730" y2="112.5" stroke="#e5e7eb"/>
+<text x="62" y="116.5" font-size="11" text-anchor="end" fill="#555">186.0K</text>
+<line x1="70" y1="50.0" x2="730" y2="50.0" stroke="#e5e7eb"/>
+<text x="62" y="54.0" font-size="11" text-anchor="end" fill="#555">248.0K</text>
+<polyline points="70.0,159.8 136.0,161.5 202.0,89.4 268.0,151.0 334.0,134.9 400.0,114.0 466.0,50.0 532.0,122.8 598.0,173.6 664.0,123.0 730.0,165.5" fill="none" stroke="#2563eb" stroke-width="2.5"/>
+<circle cx="70.0" cy="159.8" r="3.5" fill="#2563eb"/>
+<text x="70.0" y="320" font-size="11" text-anchor="middle" fill="#555">2026-01</text>
+<circle cx="136.0" cy="161.5" r="3.5" fill="#2563eb"/>
+<text x="136.0" y="320" font-size="11" text-anchor="middle" fill="#555">2026-02</text>
+<circle cx="202.0" cy="89.4" r="3.5" fill="#2563eb"/>
+<text x="202.0" y="320" font-size="11" text-anchor="middle" fill="#555">2026-03</text>
+<circle cx="268.0" cy="151.0" r="3.5" fill="#2563eb"/>
+<text x="268.0" y="320" font-size="11" text-anchor="middle" fill="#555">2026-04</text>
+<circle cx="334.0" cy="134.9" r="3.5" fill="#2563eb"/>
+<text x="334.0" y="320" font-size="11" text-anchor="middle" fill="#555">2026-05</text>
+<circle cx="400.0" cy="114.0" r="3.5" fill="#2563eb"/>
+<text x="400.0" y="320" font-size="11" text-anchor="middle" fill="#555">2026-06</text>
+<circle cx="466.0" cy="50.0" r="3.5" fill="#2563eb"/>
+<text x="466.0" y="320" font-size="11" text-anchor="middle" fill="#555">2026-07</text>
+<circle cx="532.0" cy="122.8" r="3.5" fill="#2563eb"/>
+<text x="532.0" y="320" font-size="11" text-anchor="middle" fill="#555">2026-08</text>
+<circle cx="598.0" cy="173.6" r="3.5" fill="#2563eb"/>
+<text x="598.0" y="320" font-size="11" text-anchor="middle" fill="#555">2026-09</text>
+<circle cx="664.0" cy="123.0" r="3.5" fill="#2563eb"/>
+<text x="664.0" y="320" font-size="11" text-anchor="middle" fill="#555">2026-10</text>
+<circle cx="730.0" cy="165.5" r="3.5" fill="#2563eb"/>
+<text x="730.0" y="320" font-size="11" text-anchor="middle" fill="#555">2026-11</text>
+</svg></figure>
+<p>This chart tracks gross monthly revenue over time in 2026, capturing a significant mid-year peak in July at ₹248,038.75. The visualization reveals distinct seasonal fluctuations, such as a sharp dip in September (₹125,380.55), mirroring broader retail purchasing cycles.</p>
+<h3>Orders by Status</h3>
+<figure><svg xmlns="http://www.w3.org/2000/svg" width="760" height="250" viewBox="0 0 760 250" font-family="Segoe UI, Arial, sans-serif">
+<rect width="760" height="250" fill="white"/>
+<text x="20" y="30" font-size="18" font-weight="600" fill="#111">Orders by Status</text>
+<text x="180" y="67.68" font-size="13" text-anchor="end" fill="#333">Delivered</text>
+<rect x="190" y="50" width="480.0" height="26" rx="3" fill="#2563eb"/>
+<text x="676.0" y="67.68" font-size="12" fill="#333">589</text>
+<text x="180" y="103.68" font-size="13" text-anchor="end" fill="#333">Shipped</text>
+<rect x="190" y="86" width="101.9" height="26" rx="3" fill="#16a34a"/>
+<text x="297.9" y="103.68" font-size="12" fill="#333">125</text>
+<text x="180" y="139.68" font-size="13" text-anchor="end" fill="#333">Cancelled</text>
+<rect x="190" y="122" width="90.5" height="26" rx="3" fill="#ea580c"/>
+<text x="286.5" y="139.68" font-size="12" fill="#333">111</text>
+<text x="180" y="175.68" font-size="13" text-anchor="end" fill="#333">Pending</text>
+<rect x="190" y="158" width="79.0" height="26" rx="3" fill="#9333ea"/>
+<text x="275.0" y="175.68" font-size="12" fill="#333">97</text>
+<text x="180" y="211.68" font-size="13" text-anchor="end" fill="#333">Returned</text>
+<rect x="190" y="194" width="63.6" height="26" rx="3" fill="#0891b2"/>
+<text x="259.6" y="211.68" font-size="12" fill="#333">78</text>
+</svg></figure>
+<p>This chart breaks down operational order volumes by fulfillment status, emphasizing successful deliveries (589 orders) alongside cancellation (111 orders) and return (78 orders) counts. Monitoring these operational metrics is critical for mitigating nearly 19% combined attrition from cancellations and returns.</p>
+<h2>5. Key Insights</h2>
+<ul><li><strong>Category Dominance:</strong> Electronics and Fashion generate nearly 65% of total revenue, with Electronics leading in transaction volume while Fashion houses the highest-grossing individual product (<em>Silk Saree</em>).</li><li><strong>High-Value Tier Strength:</strong> Beauty and Books comprise 34.5% of order count but account for only ~12.9% of revenue, indicating lower average price points that present bundling opportunities.</li><li><strong>Geographic Imbalance:</strong> Bengaluru and Pune dominate revenue generation, whereas Delhi lags significantly behind in order volume (85 orders) and revenue (₹148.7K), representing an underpenetrated market.</li><li><strong>Seasonal Volatility:</strong> July 2026 marked the peak performance month (₹248.0K), while September suffered the lowest revenue (₹125.4K), reflecting predictable mid-year retail surges and post-summer lulls.</li><li><strong>Operational Attrition:</strong> Successful deliveries stand at 58.9%, but cancellations (11.1%) and returns (7.8%) combine for an 18.9% attrition rate requiring urgent root-cause investigation.</li><li><strong>Balanced Payment Ecosystem:</strong> Digital payment adoption is robust and evenly split between Credit Cards (21.4%), UPI (21.2%), Net Banking (19.1%), and Debit Cards (19.5%), complemented by Cash on Delivery at 18.8%.</li></ul>
+<h2>6. Recommendations</h2>
+<ol><li><strong>Targeted Regional Campaigns:</strong> Allocate marketing and promotional budgets toward underpenetrated metropolitan areas like Delhi to close the revenue gap with Bengaluru and Pune.</li><li><strong>Bundle Low-Ticket Categories:</strong> Create cross-category bundle offers pairing Beauty and Book items with high-value Electronics or Fashion products to elevate the overall Average Order Value (₹1,854.84).</li><li><strong>Investigate Fulfillment Attrition:</strong> Conduct an operational audit into the 11.1% cancellation and 7.8% return rates to identify and resolve potential delivery bottlenecks or product expectation mismatches.</li><li><strong>Capitalize on Seasonal Peaks:</strong> Plan inventory scaling and promotional calendars around mid-year surges (such as July) while deploying retention campaigns during seasonal dips like September.</li><li><strong>Promote Digital Payment Incentives:</strong> Maintain support for COD while offering small loyalty discounts for Credit Card and UPI transactions to further streamline collection and reconciliation processes.</li></ol>
+<h2>7. Limitations</h2>
+<ul><li><strong>Missing Contact Data:</strong> There are 4 missing values in the <code>email</code> field within <code>customers_clean</code>, preventing direct email marketing engagement with a small subset of customers.</li><li><strong>Unresolved Order Attributes:</strong> Eight missing values in <code>amount</code> and four missing values in <code>quantity</code> were set to <code>NULL</code> rather than imputed, meaning a small fraction of transaction records are incomplete.</li><li><strong>Limited Temporal Scope:</strong> The dataset covers only 11 months of 2026 data (January through November), restricting multi-year seasonal comparisons and year-over-year growth calculations.</li></ul>
+<p class="footer">Generated on 04 Dec 2026, 12:40 by the ADK data pipeline.</p>
+</body></html>
